@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קריוקי על הבמה</title>
+<meta name="claude:search" content="אתר קריוקי בעברית: מדביקים קישור לשיר ביוטיוב או מתחברים לכרטיסיית יוטיוב פתוחה, והמילים נצבעות בצהוב לפי הקצב על במה עם וילון. כולל חלון צף, קפיצה של 10 שניות, מילים משלך וסנכרון בהקשה. Karaoke lyrics player, sing-along, synced lyrics.">
+<meta name="shir-karaoke" content="1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>קריוקי על הבמה</h1>
+  <form id="linkForm">
+    <input id="link" type="text" inputmode="url" dir="auto" placeholder="הדבק קישור לשיר ביוטיוב" aria-label="קישור לשיר ביוטיוב" autocomplete="off">
+    <button class="main">לשיר</button>
+  </form>
+  <nav>
+    <button id="tabBtn" type="button">מה שמתנגן ביוטיוב</button>
+    <label class="btn" for="file">קובץ שיר</label><input id="file" type="file" accept="audio/*">
+  </nav>
+</header>
+<main id="stage">
+  <div class="light" aria-hidden="true"></div>
+  <div class="curtain r" aria-hidden="true"></div><div class="curtain l" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+  <svg class="mic" viewBox="0 0 120 420" aria-hidden="true">
+    <ellipse cx="60" cy="408" rx="52" ry="10" fill="#0005"/><rect x="56" y="150" width="8" height="250" fill="#c9ccd3"/><rect x="61" y="150" width="3" height="250" fill="#8b8f9b"/>
+    <ellipse cx="60" cy="400" rx="44" ry="9" fill="#33303b"/><ellipse cx="60" cy="397" rx="40" ry="6" fill="#57525f"/>
+    <g transform="rotate(-18 60 150)"><path d="M46 74h28l-6 92H52z" fill="#2a2731"/><path d="M62 74h12l-6 92h-6z" fill="#131118"/><rect x="40" y="64" width="40" height="12" rx="4" fill="#ffd91a"/>
+    <circle cx="60" cy="38" r="31" fill="#c9ccd3"/><path d="M60 7a31 31 0 0 1 0 62 42 42 0 0 0 0-62" fill="#8b8f9b"/><path d="M31 28h58M29 40h62M33 53h54M46 11v54M60 7v62M74 11v54" stroke="#6b6f7b" stroke-width="2" fill="none"/></g>
+  </svg>
+  <p id="note" role="status"></p>
+  <div id="scroll"><div id="lines"></div></div>
+  <div id="count" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button id="tap" class="main" type="button" hidden>השורה הבאה, עכשיו!</button>
+</main>
+<footer>
+  <div class="song"><b id="title"></b><span id="artist"></span></div>
+  <div class="seek"><span id="cur">0:00</span><input id="bar" type="range" min="0" max="100" step="0.1" value="0" dir="ltr" aria-label="מיקום בשיר"><span id="dur">0:00</span></div>
+  <div class="ctl" dir="ltr">
+    <button data-a="back" type="button" aria-label="10 שניות אחורה"></button>
+    <button data-a="toggle" type="button" class="main" aria-label="נגן או עצור"></button>
+    <button data-a="fwd" type="button" aria-label="10 שניות קדימה"></button>
+  </div>
+  <div class="more">
+    <button id="float" type="button" class="main">חלון צף</button>
+    <button id="mine" type="button">המילים שלי</button>
+    <div class="off"><button id="slow" type="button" aria-label="הזז את המילים מאוחר יותר">−</button><span id="offv">תזמון 0</span><button id="fast" type="button" aria-label="הזז את המילים מוקדם יותר">+</button></div>
+  </div>
+</footer>
+
+<dialog id="lyr">
+  <form method="dialog"><button class="x" aria-label="סגור">✕</button></form>
+  <h2>המילים של השיר</h2>
+  <form id="findForm"><input id="q" type="text" dir="auto" placeholder="חפש לפי שם שיר וזמר" aria-label="חיפוש מילים"><button>חפש מילים</button></form>
+  <div id="found"></div>
+  <label for="txt">או הדבק מילים משלך, שורה אחרי שורה. אפשר גם מילים עם זמנים (LRC).</label>
+  <textarea id="txt" dir="auto" rows="10"></textarea>
+  <div class="row"><button id="saveAuto" class="main" type="button">שמור</button><button id="saveTap" type="button">סנכרן בהקשות לפי השיר</button><button id="caps" type="button">קח מהכתוביות של יוטיוב</button><button id="reset" type="button">חזור למילים האוטומטיות</button></div>
+</dialog>
+
+<dialog id="help">
+  <form method="dialog"><button class="x" aria-label="סגור">✕</button></form>
+  <h2>מחברים את יוטיוב פעם אחת</h2>
+  <p>כדי שהאתר ישמע מה מתנגן ביוטיוב וימצא לבד את המילים, צריך את התוסף הקטן מקובץ ה־ZIP שקיבלת בצ'אט. זה עובד במחשב, בכרום או באדג'.</p>
+  <ol><li>חלץ את קובץ ה־ZIP לתיקייה.</li><li>פתח כרטיסייה חדשה וכתוב <code dir="ltr">chrome://extensions</code></li><li>הדלק "מצב פיתוח" (Developer mode).</li><li>לחץ "טעינת פריט unpacked" ובחר את התיקייה <code dir="ltr">extension</code>.</li><li>רענן את הדף הזה.</li></ol>
+  <p id="helpLink" hidden>בלי התוסף: <a id="yt" target="_blank" rel="noopener">פתח את השיר ביוטיוב</a>, הדבק מילים ב"המילים שלי" ולחץ נגן יחד עם השיר.</p>
+</dialog>
+<audio id="audio"></audio>
+<script src="app.js"></script>
+</body>
+</html>
